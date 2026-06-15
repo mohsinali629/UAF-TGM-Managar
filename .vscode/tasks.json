@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build API",
+      "type": "shell",
+      "command": "pnpm --filter @workspace/api-server run build",
+      "group": "build",
+      "presentation": {
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "Start All Services",
+      "dependsOn": [
+        "API Server",
+        "Admin Dashboard",
+        "Mobile App"
+      ],
+      "dependsOrder": "parallel"
+    },
+    {
+      "label": "API Server",
+      "type": "shell",
+      "command": "PORT=8080 pnpm --filter @workspace/api-server run dev",
+      "envFile": "${workspaceFolder}/.env",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Admin Dashboard",
+      "type": "shell",
+      "command": "PORT=5173 pnpm --filter @workspace/admin-dashboard run dev",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Mobile App",
+      "type": "shell",
+      "command": "EXPO_PUBLIC_DOMAIN=localhost:8080 PORT=8081 pnpm --filter @workspace/mobile-app run dev",
+      "envFile": "${workspaceFolder}/.env",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Type Check All",
+      "type": "shell",
+      "command": "pnpm run typecheck",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always"
+      }
+    }
+  ]
+}

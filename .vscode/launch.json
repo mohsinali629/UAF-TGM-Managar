@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API Server",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/artifacts/api-server/dist/index.mjs",
+      "preLaunchTask": "Build API",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "PORT": "8080"
+      },
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceFolder}/artifacts/api-server/dist/**/*.js"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug API Server (tsx watch)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@workspace/api-server",
+        "run",
+        "dev"
+      ],
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "PORT": "8080"
+      },
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    }
+  ]
+}

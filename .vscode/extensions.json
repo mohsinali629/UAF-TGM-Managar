@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "expo.vscode-expo-tools",
+    "humao.rest-client",
+    "prisma.prisma",
+    "mtxr.sqltools",
+    "yoavbls.pretty-ts-errors"
+  ]
+}
